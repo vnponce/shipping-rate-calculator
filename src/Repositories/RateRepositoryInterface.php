@@ -15,4 +15,19 @@ interface RateRepositoryInterface
      * Get rate per km in cents
      */
     public function getRatePerKm(): int;
+
+    /**
+     * Get carrier name
+     */
+    public function getCarrierName(): string;
+
+    /**
+     * Get estimated delivery days
+     */
+    public function getEstimatedDeliveryDays(): int;
+
+    /**
+     * Get service type
+     */
+    public function getServiceType(): string;
 }

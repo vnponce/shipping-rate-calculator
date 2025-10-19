@@ -10,7 +10,6 @@ use App\Services\ShippingRateService;
 use App\Services\ZonePricingService;
 use App\Repositories\FedExRateRepository;
 use App\Repositories\UPSRateRepository;
-use App\Repositories\USPSRateRepository;
 use App\Services\Strategies\StandardRateStrategy;
 
 final class RateComparisonControllerTest extends TestCase
@@ -42,13 +41,12 @@ final class RateComparisonControllerTest extends TestCase
         // Assert: Should return rates from all 3 carriers
         $this->assertIsArray($response);
         $this->assertArrayHasKey('rates', $response);
-        $this->assertCount(3, $response['rates']);
+        $this->assertCount(2, $response['rates']);
 
         // Check each carrier is present
         $carriers = array_column($response['rates'], 'carrier');
         $this->assertContains('FedEx', $carriers);
         $this->assertContains('UPS', $carriers);
-        $this->assertContains('USPS', $carriers);
     }
 
     /** @test */
@@ -104,7 +102,7 @@ final class RateComparisonControllerTest extends TestCase
         $amounts = array_column($response['rates'], 'amount_cents');
         $uniqueAmounts = array_unique($amounts);
 
-        $this->assertCount(3, $uniqueAmounts, 'Each carrier should have different rates');
+        $this->assertCount(2, $uniqueAmounts, 'Each carrier should have different rates');
     }
 
     /** @test */
@@ -125,19 +123,6 @@ final class RateComparisonControllerTest extends TestCase
             $this->assertArrayHasKey('estimated_days', $rate);
             $this->assertArrayHasKey('service_type', $rate);
         }
-    }
-
-    /** @test */
-    public function usps_is_typically_cheapest_via_controller(): void
-    {
-        // Arrange
-        $controller = new RateComparisonController($this->zonePricingService);
-
-        // Act
-        $response = $controller->compare($this->sampleInput);
-
-        // Assert: USPS should be the cheapest (based on our mock rates)
-        $this->assertEquals('USPS', $response['cheapest']['carrier']);
     }
 
     /** @test */

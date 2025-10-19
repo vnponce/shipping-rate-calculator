@@ -18,4 +18,19 @@ final class InMemoryRateRepository implements RateRepositoryInterface
     {
         return $this->ratePerKmCents;
     }
+
+    public function getCarrierName(): string
+    {
+        return 'Standard';
+    }
+
+    public function getEstimatedDeliveryDays(): int
+    {
+        return 4;
+    }
+
+    public function getServiceType(): string
+    {
+        return 'Standard';
+    }
 }
