@@ -2,15 +2,15 @@
 
 declare(strict_types=1);
 
-namespace App\Services\Strategies;
+namespace App\Services\ShippingTypes;
 
 use App\Enums\ShippingType;
 
-final class StandardRateStrategy implements RateStrategyInterface
+final class StandardShippingType implements ShippingTypeInterface
 {
     public function apply(int $baseRateCents): int
     {
-        // Standard rate: no modification
+        // Standard shipping: no modification
         return (int) round($baseRateCents * ShippingType::STANDARD->multiplier());
     }
 

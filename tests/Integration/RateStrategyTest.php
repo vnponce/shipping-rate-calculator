@@ -8,9 +8,9 @@ use PHPUnit\Framework\TestCase;
 use App\Services\ShippingRateService;
 use App\Repositories\StandardCarrierRepository;
 use App\Http\Requests\CalculateShippingRequest;
-use App\Services\Strategies\StandardRateStrategy;
-use App\Services\Strategies\ExpressRateStrategy;
-use App\Services\Strategies\EconomyRateStrategy;
+use App\Services\ShippingTypes\StandardShippingType;
+use App\Services\ShippingTypes\ExpressShippingType;
+use App\Services\ShippingTypes\EconomyShippingType;
 
 final class RateStrategyTest extends TestCase
 {
@@ -33,8 +33,8 @@ final class RateStrategyTest extends TestCase
     public function it_calculates_standard_rate(): void
     {
         // Arrange
-        $strategy = new StandardRateStrategy();
-        $service = new ShippingRateService($this->repository, $strategy);
+        $shippingType = new StandardShippingType();
+        $service = new ShippingRateService($this->repository, $shippingType);
         $request = new CalculateShippingRequest($this->sampleInput);
 
         // Act
@@ -49,8 +49,8 @@ final class RateStrategyTest extends TestCase
     public function it_calculates_express_rate_as_double(): void
     {
         // Arrange
-        $strategy = new ExpressRateStrategy();
-        $service = new ShippingRateService($this->repository, $strategy);
+        $shippingType = new ExpressShippingType();
+        $service = new ShippingRateService($this->repository, $shippingType);
         $request = new CalculateShippingRequest($this->sampleInput);
 
         // Act
@@ -65,8 +65,8 @@ final class RateStrategyTest extends TestCase
     public function it_calculates_economy_rate_as_seventy_percent(): void
     {
         // Arrange
-        $strategy = new EconomyRateStrategy();
-        $service = new ShippingRateService($this->repository, $strategy);
+        $shippingType = new EconomyShippingType();
+        $service = new ShippingRateService($this->repository, $shippingType);
         $request = new CalculateShippingRequest($this->sampleInput);
 
         // Act
@@ -85,12 +85,12 @@ final class RateStrategyTest extends TestCase
 
         $standardService = new ShippingRateService(
             $this->repository,
-            new StandardRateStrategy()
+            new StandardShippingType()
         );
 
         $expressService = new ShippingRateService(
             $this->repository,
-            new ExpressRateStrategy()
+            new ExpressShippingType()
         );
 
         // Act
@@ -109,12 +109,12 @@ final class RateStrategyTest extends TestCase
 
         $standardService = new ShippingRateService(
             $this->repository,
-            new StandardRateStrategy()
+            new StandardShippingType()
         );
 
         $economyService = new ShippingRateService(
             $this->repository,
-            new EconomyRateStrategy()
+            new EconomyShippingType()
         );
 
         // Act

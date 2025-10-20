@@ -10,7 +10,7 @@ use App\Services\ShippingRateService;
 use App\Services\ZonePricingService;
 use App\Repositories\FedExRateRepository;
 use App\Repositories\UPSRateRepository;
-use App\Services\Strategies\StandardRateStrategy;
+use App\Services\ShippingTypes\StandardShippingType;
 
 final class RateComparisonControllerTest extends TestCase
 {

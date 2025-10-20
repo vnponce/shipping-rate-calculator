@@ -10,7 +10,7 @@ use App\Repositories\FedExRateRepository;
 use App\Repositories\UPSRateRepository;
 use App\Http\Requests\CalculateShippingRequest;
 use App\Http\Resources\RateComparisonResource;
-use App\Services\Strategies\StandardRateStrategy;
+use App\Services\ShippingTypes\StandardShippingType;
 use App\Models\CarrierRate;
 
 final class RateComparisonController
@@ -40,7 +40,7 @@ final class RateComparisonController
         foreach ($this->carriers as $carrierRepository) {
             $service = new ShippingRateService(
                 $carrierRepository,
-                new StandardRateStrategy(),
+                new StandardShippingType(),
                 $this->zonePricingService
             );
 

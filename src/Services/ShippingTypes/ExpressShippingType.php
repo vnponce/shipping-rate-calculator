@@ -2,11 +2,11 @@
 
 declare(strict_types=1);
 
-namespace App\Services\Strategies;
+namespace App\Services\ShippingTypes;
 
 use App\Enums\ShippingType;
 
-final class ExpressRateStrategy implements RateStrategyInterface
+final class ExpressShippingType implements ShippingTypeInterface
 {
     public function apply(int $baseRateCents): int
     {

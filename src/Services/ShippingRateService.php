@@ -7,21 +7,21 @@ namespace App\Services;
 use App\Http\Requests\CalculateShippingRequest;
 use App\Models\ShippingRate;
 use App\Repositories\RateRepositoryInterface;
-use App\Services\Strategies\RateStrategyInterface;
-use App\Services\Strategies\StandardRateStrategy;
+use App\Services\ShippingTypes\ShippingTypeInterface;
+use App\Services\ShippingTypes\StandardShippingType;
 use App\ValueObjects\ZipCode;
 
 final class ShippingRateService
 {
-    private RateStrategyInterface $strategy;
+    private ShippingTypeInterface $shippingType;
     private ?ZonePricingService $zonePricingService;
 
     public function __construct(
         private readonly RateRepositoryInterface $repository,
-        ?RateStrategyInterface $strategy = null,
+        ?ShippingTypeInterface $shippingType = null,
         ?ZonePricingService $zonePricingService = null
     ) {
-        $this->strategy = $strategy ?? new StandardRateStrategy();
+        $this->shippingType = $shippingType ?? new StandardShippingType();
         $this->zonePricingService = $zonePricingService;
     }
 
@@ -39,12 +39,12 @@ final class ShippingRateService
             ($weightKg * $baseRatePerKgCents) + ($distanceKm * $ratePerKmCents)
         );
 
-        // Apply strategy (standard, express, economy, etc.)
-        $afterStrategyAmountCents = $this->strategy->apply($baseAmountCents);
+        // Apply shipping type (standard, express, economy, etc.)
+        $afterShippingTypeAmountCents = $this->shippingType->apply($baseAmountCents);
 
         // Apply zone pricing if service is available
         $zone = 'standard'; // Default
-        $finalAmountCents = $afterStrategyAmountCents;
+        $finalAmountCents = $afterShippingTypeAmountCents;
 
         if ($this->zonePricingService !== null) {
             $originZip = ZipCode::fromString($request->originZip());
@@ -52,7 +52,7 @@ final class ShippingRateService
 
             $zone = $this->zonePricingService->determineZone($originZip, $destinationZip);
             $finalAmountCents = $this->zonePricingService->applyZonePricing(
-                $afterStrategyAmountCents,
+                $afterShippingTypeAmountCents,
                 $zone
             );
         }
@@ -62,7 +62,7 @@ final class ShippingRateService
             currency: 'USD',
             weightKg: $weightKg,
             distanceKm: $distanceKm,
-            shippingType: $this->strategy->name(),
+            shippingType: $this->shippingType->name(),
             zone: $zone
         );
     }

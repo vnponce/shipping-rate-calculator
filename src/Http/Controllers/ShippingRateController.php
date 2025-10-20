@@ -14,10 +14,10 @@ use App\Repositories\FedExRateRepository;
 use App\Repositories\UPSRateRepository;
 use App\Http\Requests\CalculateShippingRequest;
 use App\Http\Resources\ShippingRateResource;
-use App\Services\Strategies\RateStrategyInterface;
-use App\Services\Strategies\StandardRateStrategy;
-use App\Services\Strategies\ExpressRateStrategy;
-use App\Services\Strategies\EconomyRateStrategy;
+use App\Services\ShippingTypes\ShippingTypeInterface;
+use App\Services\ShippingTypes\StandardShippingType;
+use App\Services\ShippingTypes\ExpressShippingType;
+use App\Services\ShippingTypes\EconomyShippingType;
 
 final class ShippingRateController
 {
@@ -38,11 +38,11 @@ final class ShippingRateController
         $request = new CalculateShippingRequest($input);
 
         $carrier = $this->getCarrier($request->carrier());
-        $strategy = $this->getStrategy($request->shippingType());
+        $shippingType = $this->getShippingType($request->shippingType());
 
         $service = new ShippingRateService(
             $carrier,
-            $strategy,
+            $shippingType,
             $this->zonePricingService
         );
 
@@ -56,14 +56,14 @@ final class ShippingRateController
         return $this->carriers[$name];
     }
 
-    private function getStrategy(string $name): RateStrategyInterface
+    private function getShippingType(string $name): ShippingTypeInterface
     {
         $shippingType = ShippingType::fromValue($name);
         
         return match($shippingType) {
-            ShippingType::EXPRESS => new ExpressRateStrategy(),
-            ShippingType::ECONOMY => new EconomyRateStrategy(),
-            ShippingType::STANDARD => new StandardRateStrategy(),
+            ShippingType::EXPRESS => new ExpressShippingType(),
+            ShippingType::ECONOMY => new EconomyShippingType(),
+            ShippingType::STANDARD => new StandardShippingType(),
         };
     }
 }
