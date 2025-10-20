@@ -4,8 +4,12 @@ declare(strict_types=1);
 
 namespace App\Models;
 
+use App\Traits\HasMoneyAmount;
+
 final class CarrierRate
 {
+    use HasMoneyAmount;
+
     public function __construct(
         public readonly string $carrier,
         public readonly int $amountCents,
@@ -16,9 +20,4 @@ final class CarrierRate
         public readonly float $distanceKm,
         public readonly string $zone
     ) {}
-
-    public function amountDollars(): float
-    {
-        return $this->amountCents / 100;
-    }
 }

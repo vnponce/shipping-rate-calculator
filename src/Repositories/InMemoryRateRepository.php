@@ -6,8 +6,18 @@ namespace App\Repositories;
 
 final class InMemoryRateRepository implements RateRepositoryInterface
 {
-    private int $baseRatePerKgCents = 200;  // $2.00 USD = 200 cents
-    private int $ratePerKmCents = 50;       // $0.50 USD = 50 cents
+    private const BASE_RATE_PER_KG_USD = 2.00;
+    private const RATE_PER_KM_USD = 0.50;
+    private const CENTS_PER_DOLLAR = 100;
+
+    private int $baseRatePerKgCents;
+    private int $ratePerKmCents;
+
+    public function __construct()
+    {
+        $this->baseRatePerKgCents = (int) (self::BASE_RATE_PER_KG_USD * self::CENTS_PER_DOLLAR);
+        $this->ratePerKmCents = (int) (self::RATE_PER_KM_USD * self::CENTS_PER_DOLLAR);
+    }
 
     public function getBaseRatePerKg(): int
     {
