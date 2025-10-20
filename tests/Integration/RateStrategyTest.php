@@ -42,7 +42,7 @@ final class RateStrategyTest extends TestCase
 
         // Assert: Standard rate = (10kg * 200¢) + (100km * 50¢) = 2000 + 5000 = 7000¢
         $this->assertEquals(7000, $rate->amountCents);
-        $this->assertEquals('standard', $rate->strategy);
+        $this->assertEquals('standard', $rate->shippingType);
     }
 
     /** @test */
@@ -58,7 +58,7 @@ final class RateStrategyTest extends TestCase
 
         // Assert: Express = Standard * 2 = 7000 * 2 = 14000¢
         $this->assertEquals(14000, $rate->amountCents);
-        $this->assertEquals('express', $rate->strategy);
+        $this->assertEquals('express', $rate->shippingType);
     }
 
     /** @test */
@@ -74,7 +74,7 @@ final class RateStrategyTest extends TestCase
 
         // Assert: Economy = Standard * 0.7 = 7000 * 0.7 = 4900¢
         $this->assertEquals(4900, $rate->amountCents);
-        $this->assertEquals('economy', $rate->strategy);
+        $this->assertEquals('economy', $rate->shippingType);
     }
 
     /** @test */

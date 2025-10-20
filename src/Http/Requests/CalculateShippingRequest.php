@@ -5,12 +5,12 @@ declare(strict_types=1);
 namespace App\Http\Requests;
 
 use App\Enums\Carrier;
-use App\Enums\Strategy;
+use App\Enums\ShippingType;
 use App\Exceptions\InvalidWeightException;
 use App\Exceptions\InvalidDistanceException;
 use App\Exceptions\InvalidZipCodeException;
 use App\Exceptions\UnsupportedCarrierException;
-use App\Exceptions\UnsupportedStrategyException;
+use App\Exceptions\UnsupportedShippingTypeException;
 
 final class CalculateShippingRequest
 {
@@ -75,11 +75,11 @@ final class CalculateShippingRequest
             }
         }
 
-        // Validate strategy if provided - using ENUM
-        if (isset($this->data['strategy'])) {
-            $strategy = $this->data['strategy'];
-            if (!Strategy::isValid($strategy)) {
-                throw UnsupportedStrategyException::notFound($strategy, Strategy::values());
+        // Validate shipping type if provided - using ENUM
+        if (isset($this->data['shipping_type'])) {
+            $shippingType = $this->data['shipping_type'];
+            if (!ShippingType::isValid($shippingType)) {
+                throw UnsupportedShippingTypeException::notFound($shippingType, ShippingType::values());
             }
         }
     }
@@ -114,8 +114,8 @@ final class CalculateShippingRequest
         return strtolower($this->data['carrier'] ?? Carrier::STANDARD->value);
     }
 
-    public function strategy(): string
+    public function shippingType(): string
     {
-        return strtolower($this->data['strategy'] ?? Strategy::STANDARD->value);
+        return strtolower($this->data['shipping_type'] ?? ShippingType::STANDARD->value);
     }
 }

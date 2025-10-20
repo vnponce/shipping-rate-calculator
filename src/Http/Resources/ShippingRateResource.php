@@ -19,7 +19,7 @@ final class ShippingRateResource
             'currency' => $rate->currency,
             'weight_kg' => self::formatNumber($rate->weightKg),
             'distance_km' => self::formatNumber($rate->distanceKm),
-            'strategy' => $rate->strategy,
+            'shipping_type' => $rate->shippingType,
             'zone' => $rate->zone,
         ];
     }

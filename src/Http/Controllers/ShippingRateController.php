@@ -5,7 +5,7 @@ declare(strict_types=1);
 namespace App\Http\Controllers;
 
 use App\Enums\Carrier;
-use App\Enums\Strategy;
+use App\Enums\ShippingType;
 use App\Services\ShippingRateService;
 use App\Services\ZonePricingService;
 use App\Repositories\RateRepositoryInterface;
@@ -38,7 +38,7 @@ final class ShippingRateController
         $request = new CalculateShippingRequest($input);
 
         $carrier = $this->getCarrier($request->carrier());
-        $strategy = $this->getStrategy($request->strategy());
+        $strategy = $this->getStrategy($request->shippingType());
 
         $service = new ShippingRateService(
             $carrier,
@@ -58,12 +58,12 @@ final class ShippingRateController
 
     private function getStrategy(string $name): RateStrategyInterface
     {
-        $strategy = Strategy::fromValue($name);
+        $shippingType = ShippingType::fromValue($name);
         
-        return match($strategy) {
-            Strategy::EXPRESS => new ExpressRateStrategy(),
-            Strategy::ECONOMY => new EconomyRateStrategy(),
-            Strategy::STANDARD => new StandardRateStrategy(),
+        return match($shippingType) {
+            ShippingType::EXPRESS => new ExpressRateStrategy(),
+            ShippingType::ECONOMY => new EconomyRateStrategy(),
+            ShippingType::STANDARD => new StandardRateStrategy(),
         };
     }
 }

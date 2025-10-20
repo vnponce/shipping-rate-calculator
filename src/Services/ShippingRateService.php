@@ -62,7 +62,7 @@ final class ShippingRateService
             currency: 'USD',
             weightKg: $weightKg,
             distanceKm: $distanceKm,
-            strategy: $this->strategy->name(),
+            shippingType: $this->strategy->name(),
             zone: $zone
         );
     }

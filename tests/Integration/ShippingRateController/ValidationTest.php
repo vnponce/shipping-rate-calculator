@@ -5,7 +5,7 @@ declare(strict_types=1);
 namespace Tests\Integration\ShippingRateController;
 
 use App\Exceptions\UnsupportedCarrierException;
-use App\Exceptions\UnsupportedStrategyException;
+use App\Exceptions\UnsupportedShippingTypeException;
 use App\Exceptions\InvalidWeightException;
 use App\Exceptions\InvalidDistanceException;
 use App\Exceptions\InvalidZipCodeException;
@@ -22,12 +22,12 @@ final class ValidationTest extends ShippingRateControllerTestCase
     }
 
     /** @test */
-    public function it_rejects_invalid_strategy(): void
+    public function it_rejects_invalid_shipping_type(): void
     {
-        $this->expectException(UnsupportedStrategyException::class);
-        $this->expectExceptionMessage("Strategy 'overnight' is not supported");
+        $this->expectException(UnsupportedShippingTypeException::class);
+        $this->expectExceptionMessage("Shipping type 'overnight' is not supported");
 
-        $this->controller->calculate($this->input(['strategy' => 'overnight']));
+        $this->controller->calculate($this->input(['shipping_type' => 'overnight']));
     }
 
     /** @test */
@@ -42,11 +42,11 @@ final class ValidationTest extends ShippingRateControllerTestCase
     }
 
     /** @test */
-    public function it_accepts_case_insensitive_strategy(): void
+    public function it_accepts_case_insensitive_shipping_type(): void
     {
-        $lowercase = $this->controller->calculate($this->input(['strategy' => 'express']));
-        $uppercase = $this->controller->calculate($this->input(['strategy' => 'EXPRESS']));
-        $mixedcase = $this->controller->calculate($this->input(['strategy' => 'Express']));
+        $lowercase = $this->controller->calculate($this->input(['shipping_type' => 'express']));
+        $uppercase = $this->controller->calculate($this->input(['shipping_type' => 'EXPRESS']));
+        $mixedcase = $this->controller->calculate($this->input(['shipping_type' => 'Express']));
 
         $this->assertEquals($lowercase['amount_cents'], $uppercase['amount_cents']);
         $this->assertEquals($lowercase['amount_cents'], $mixedcase['amount_cents']);

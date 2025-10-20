@@ -4,14 +4,14 @@ declare(strict_types=1);
 
 namespace App\Enums;
 
-enum Strategy: string
+enum ShippingType: string
 {
     case STANDARD = 'standard';
     case EXPRESS = 'express';
     case ECONOMY = 'economy';
 
     /**
-     * Get multiplier for this strategy
+     * Get multiplier for this shipping type
      */
     public function multiplier(): float
     {
@@ -23,7 +23,7 @@ enum Strategy: string
     }
 
     /**
-     * Get all strategy values as array
+     * Get all shipping type values as array
      */
     public static function values(): array
     {
@@ -31,7 +31,7 @@ enum Strategy: string
     }
 
     /**
-     * Check if a string is a valid strategy
+     * Check if a string is a valid shipping type
      */
     public static function isValid(string $value): bool
     {
@@ -39,7 +39,7 @@ enum Strategy: string
     }
 
     /**
-     * Get Strategy enum from string value
+     * Get ShippingType enum from string value
      */
     public static function fromValue(string $value): self
     {

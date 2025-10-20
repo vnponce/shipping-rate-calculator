@@ -13,9 +13,9 @@ final class BasicCalculationTest extends ShippingRateControllerTestCase
 
         $this->assertIsArray($response);
         $this->assertArrayHasKey('amount_cents', $response);
-        $this->assertArrayHasKey('strategy', $response);
+        $this->assertArrayHasKey('shipping_type', $response);
         $this->assertArrayHasKey('zone', $response);
-        $this->assertEquals('standard', $response['strategy']);
+        $this->assertEquals('standard', $response['shipping_type']);
         $this->assertEquals('domestic', $response['zone']);
     }
 

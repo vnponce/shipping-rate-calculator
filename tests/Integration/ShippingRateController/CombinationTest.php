@@ -11,12 +11,12 @@ final class CombinationTest extends ShippingRateControllerTestCase
     {
         $response = $this->controller->calculate($this->input([
             'carrier' => 'fedex',
-            'strategy' => 'express'
+            'shipping_type' => 'express'
         ]));
 
         // FedEx: 8500¢ * 2.0 (express) = 17000¢
         $this->assertEquals(17000, $response['amount_cents']);
-        $this->assertEquals('express', $response['strategy']);
+        $this->assertEquals('express', $response['shipping_type']);
         $this->assertEquals('domestic', $response['zone']);
     }
 
@@ -25,13 +25,13 @@ final class CombinationTest extends ShippingRateControllerTestCase
     {
         $response = $this->controller->calculate($this->input([
             'carrier' => 'ups',
-            'strategy' => 'economy',
+            'shipping_type' => 'economy',
             'destination_zip' => '89101'  // Regional
         ]));
 
         // UPS: 7700¢ * 0.7 (economy) * 1.2 (regional) = 6468¢
         $this->assertEquals(6468, $response['amount_cents']);
-        $this->assertEquals('economy', $response['strategy']);
+        $this->assertEquals('economy', $response['shipping_type']);
         $this->assertEquals('regional', $response['zone']);
     }
 
@@ -40,13 +40,13 @@ final class CombinationTest extends ShippingRateControllerTestCase
     {
         $response = $this->controller->calculate($this->input([
             'carrier' => 'standard',
-            'strategy' => 'express',
+            'shipping_type' => 'express',
             'destination_zip' => '10001'  // National
         ]));
 
         // Standard: 7000¢ * 2.0 (express) * 1.5 (national) = 21000¢
         $this->assertEquals(21000, $response['amount_cents']);
-        $this->assertEquals('express', $response['strategy']);
+        $this->assertEquals('express', $response['shipping_type']);
         $this->assertEquals('national', $response['zone']);
     }
 
@@ -55,13 +55,13 @@ final class CombinationTest extends ShippingRateControllerTestCase
     {
         $response = $this->controller->calculate($this->input([
             'carrier' => 'fedex',
-            'strategy' => 'economy',
+            'shipping_type' => 'economy',
             'destination_zip' => '06600'  // International
         ]));
 
         // FedEx: 8500¢ * 0.7 (economy) * 2.5 (international) = 14875¢
         $this->assertEquals(14875, $response['amount_cents']);
-        $this->assertEquals('economy', $response['strategy']);
+        $this->assertEquals('economy', $response['shipping_type']);
         $this->assertEquals('international', $response['zone']);
     }
 
@@ -70,12 +70,12 @@ final class CombinationTest extends ShippingRateControllerTestCase
     {
         $domesticStandard = $this->controller->calculate($this->input([
             'carrier' => 'standard',
-            'strategy' => 'standard'
+            'shipping_type' => 'standard'
         ]));
 
         $internationalExpress = $this->controller->calculate($this->input([
             'carrier' => 'fedex',
-            'strategy' => 'express',
+            'shipping_type' => 'express',
             'destination_zip' => '06600'
         ]));
 
