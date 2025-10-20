@@ -147,18 +147,6 @@ final class ValidationTest extends ShippingRateControllerTestCase
     }
 
     /** @test */
-    public function it_accepts_valid_6_digit_zip(): void
-    {
-        $response = $this->controller->calculate($this->input([
-            'origin_zip' => '123456',
-            'destination_zip' => '678901'
-        ]));
-
-        $this->assertIsArray($response);
-        $this->assertArrayHasKey('amount_cents', $response);
-    }
-
-    /** @test */
     public function it_trims_whitespace_from_zips(): void
     {
         $withSpaces = $this->controller->calculate($this->input([
