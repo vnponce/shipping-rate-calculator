@@ -4,11 +4,14 @@ declare(strict_types=1);
 
 namespace App\Repositories;
 
+use App\Enums\Carrier;
+
 final class InMemoryRateRepository implements RateRepositoryInterface
 {
     private const BASE_RATE_PER_KG_USD = 2.00;
     private const RATE_PER_KM_USD = 0.50;
     private const CENTS_PER_DOLLAR = 100;
+    private const ESTIMATED_DELIVERY_DAYS = 4;
 
     private int $baseRatePerKgCents;
     private int $ratePerKmCents;
@@ -31,16 +34,11 @@ final class InMemoryRateRepository implements RateRepositoryInterface
 
     public function getCarrierName(): string
     {
-        return 'Standard';
+        return Carrier::STANDARD->displayName();
     }
 
     public function getEstimatedDeliveryDays(): int
     {
-        return 4;
-    }
-
-    public function getServiceType(): string
-    {
-        return 'Standard';
+        return self::ESTIMATED_DELIVERY_DAYS;
     }
 }

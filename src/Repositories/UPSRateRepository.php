@@ -4,11 +4,23 @@ declare(strict_types=1);
 
 namespace App\Repositories;
 
+use App\Enums\Carrier;
+
 final class UPSRateRepository implements RateRepositoryInterface
 {
-    // UPS: Mid-tier pricing - balanced rates and speed
-    private int $baseRatePerKgCents = 220;  // $2.20 USD per kg
-    private int $ratePerKmCents = 55;       // $0.55 USD per km
+    private const BASE_RATE_PER_KG_USD = 2.20;
+    private const RATE_PER_KM_USD = 0.55;
+    private const CENTS_PER_DOLLAR = 100;
+    private const ESTIMATED_DELIVERY_DAYS = 3;
+
+    private int $baseRatePerKgCents;
+    private int $ratePerKmCents;
+
+    public function __construct()
+    {
+        $this->baseRatePerKgCents = (int) (self::BASE_RATE_PER_KG_USD * self::CENTS_PER_DOLLAR);
+        $this->ratePerKmCents = (int) (self::RATE_PER_KM_USD * self::CENTS_PER_DOLLAR);
+    }
 
     public function getBaseRatePerKg(): int
     {
@@ -22,16 +34,11 @@ final class UPSRateRepository implements RateRepositoryInterface
 
     public function getCarrierName(): string
     {
-        return 'UPS';
+        return Carrier::UPS->displayName();
     }
 
     public function getEstimatedDeliveryDays(): int
     {
-        return 3; // Mid-range delivery
-    }
-
-    public function getServiceType(): string
-    {
-        return 'Ground';
+        return self::ESTIMATED_DELIVERY_DAYS;
     }
 }

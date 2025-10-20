@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace App\Http\Requests;
 
+use App\Enums\Carrier;
 use App\Exceptions\InvalidWeightException;
 use App\Exceptions\InvalidDistanceException;
 use App\Exceptions\InvalidZipCodeException;
@@ -13,7 +14,6 @@ use App\Exceptions\UnsupportedStrategyException;
 final class CalculateShippingRequest
 {
     private const MAX_WEIGHT_KG = 1000;
-    private const VALID_CARRIERS = ['fedex', 'ups', 'standard'];
     private const VALID_STRATEGIES = ['standard', 'express', 'economy'];
 
     private array $data;
@@ -67,11 +67,11 @@ final class CalculateShippingRequest
             throw InvalidZipCodeException::invalidFormat($destZip, 'destination_zip');
         }
 
-        // Validate carrier if provided
+        // Validate carrier if provided - using ENUM
         if (isset($this->data['carrier'])) {
-            $carrier = strtolower($this->data['carrier']);
-            if (!in_array($carrier, self::VALID_CARRIERS)) {
-                throw UnsupportedCarrierException::notFound($carrier, self::VALID_CARRIERS);
+            $carrier = $this->data['carrier'];
+            if (!Carrier::isValid($carrier)) {
+                throw UnsupportedCarrierException::notFound($carrier, Carrier::values());
             }
         }
 
@@ -86,7 +86,6 @@ final class CalculateShippingRequest
 
     private function isValidZipFormat(string $zip): bool
     {
-        // Alphanumeric, 5 digits
         return preg_match('/^[0-9]{5}$/', $zip) === 1;
     }
 
@@ -112,7 +111,7 @@ final class CalculateShippingRequest
 
     public function carrier(): string
     {
-        return strtolower($this->data['carrier'] ?? 'standard');
+        return strtolower($this->data['carrier'] ?? Carrier::STANDARD->value);
     }
 
     public function strategy(): string

@@ -15,7 +15,6 @@ final class CarrierRate
         public readonly int $amountCents,
         public readonly string $currency,
         public readonly int $estimatedDays,
-        public readonly string $serviceType,
         public readonly float $weightKg,
         public readonly float $distanceKm,
         public readonly string $zone

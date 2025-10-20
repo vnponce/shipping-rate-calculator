@@ -25,9 +25,4 @@ interface RateRepositoryInterface
      * Get estimated delivery days
      */
     public function getEstimatedDeliveryDays(): int;
-
-    /**
-     * Get service type
-     */
-    public function getServiceType(): string;
 }

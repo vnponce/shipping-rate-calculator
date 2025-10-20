@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace App\Http\Controllers;
 
+use App\Enums\Carrier;
 use App\Services\ShippingRateService;
 use App\Services\ZonePricingService;
 use App\Repositories\RateRepositoryInterface;
@@ -25,15 +26,12 @@ final class ShippingRateController
         private readonly ZonePricingService $zonePricingService
     ) {
         $this->carriers = [
-            'fedex' => new FedExRateRepository(),
-            'ups' => new UPSRateRepository(),
-            'standard' => new InMemoryRateRepository(),
+            Carrier::FEDEX->value => new FedExRateRepository(),
+            Carrier::UPS->value => new UPSRateRepository(),
+            Carrier::STANDARD->value => new InMemoryRateRepository(),
         ];
     }
 
-    /**
-     * Calculate shipping rate for specified carrier and strategy
-     */
     public function calculate(array $input): array
     {
         $request = new CalculateShippingRequest($input);

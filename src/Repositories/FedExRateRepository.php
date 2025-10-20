@@ -4,11 +4,23 @@ declare(strict_types=1);
 
 namespace App\Repositories;
 
+use App\Enums\Carrier;
+
 final class FedExRateRepository implements RateRepositoryInterface
 {
-    // FedEx: Premium pricing - higher rates, fastest delivery
-    private int $baseRatePerKgCents = 250;  // $2.50 USD per kg
-    private int $ratePerKmCents = 60;       // $0.60 USD per km
+    private const BASE_RATE_PER_KG_USD = 2.50;
+    private const RATE_PER_KM_USD = 0.60;
+    private const CENTS_PER_DOLLAR = 100;
+    private const ESTIMATED_DELIVERY_DAYS = 2;
+
+    private int $baseRatePerKgCents;
+    private int $ratePerKmCents;
+
+    public function __construct()
+    {
+        $this->baseRatePerKgCents = (int) (self::BASE_RATE_PER_KG_USD * self::CENTS_PER_DOLLAR);
+        $this->ratePerKmCents = (int) (self::RATE_PER_KM_USD * self::CENTS_PER_DOLLAR);
+    }
 
     public function getBaseRatePerKg(): int
     {
@@ -22,16 +34,11 @@ final class FedExRateRepository implements RateRepositoryInterface
 
     public function getCarrierName(): string
     {
-        return 'FedEx';
+        return Carrier::FEDEX->displayName();
     }
 
     public function getEstimatedDeliveryDays(): int
     {
-        return 2; // Fastest delivery
-    }
-
-    public function getServiceType(): string
-    {
-        return 'Express';
+        return self::ESTIMATED_DELIVERY_DAYS;
     }
 }

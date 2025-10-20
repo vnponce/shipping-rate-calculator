@@ -51,7 +51,6 @@ final class RateComparisonController
                 amountCents: $rate->amountCents,
                 currency: $rate->currency,
                 estimatedDays: $carrierRepository->getEstimatedDeliveryDays(),
-                serviceType: $carrierRepository->getServiceType(),
                 weightKg: $rate->weightKg,
                 distanceKm: $rate->distanceKm,
                 zone: $rate->zone

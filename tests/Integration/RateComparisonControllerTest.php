@@ -121,7 +121,6 @@ final class RateComparisonControllerTest extends TestCase
             $this->assertArrayHasKey('amount_dollars', $rate);
             $this->assertArrayHasKey('currency', $rate);
             $this->assertArrayHasKey('estimated_days', $rate);
-            $this->assertArrayHasKey('service_type', $rate);
         }
     }
 

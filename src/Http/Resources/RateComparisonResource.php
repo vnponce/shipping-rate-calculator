@@ -38,7 +38,6 @@ final class RateComparisonResource
             'amount_dollars' => $rate->amountDollars(),
             'currency' => $rate->currency,
             'estimated_days' => $rate->estimatedDays,
-            'service_type' => $rate->serviceType,
             'weight_kg' => self::formatNumber($rate->weightKg),
             'distance_km' => self::formatNumber($rate->distanceKm),
             'zone' => $rate->zone,
