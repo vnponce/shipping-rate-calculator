@@ -6,6 +6,9 @@ namespace App\Http\Requests;
 
 final class CalculateShippingRequest
 {
+    private const VALID_CARRIERS = ['fedex', 'ups', 'standard'];
+    private const VALID_STRATEGIES = ['standard', 'express', 'economy'];
+
     private array $data;
 
     public function __construct(array $data)
@@ -31,6 +34,26 @@ final class CalculateShippingRequest
         if ($this->data['distance_km'] <= 0) {
             throw new \InvalidArgumentException('Distance must be greater than 0');
         }
+
+        // Validate carrier if provided
+        if (isset($this->data['carrier'])) {
+            $carrier = strtolower($this->data['carrier']);
+            if (!in_array($carrier, self::VALID_CARRIERS)) {
+                throw new \InvalidArgumentException(
+                    "Invalid carrier. Must be one of: " . implode(', ', self::VALID_CARRIERS)
+                );
+            }
+        }
+
+        // Validate strategy if provided
+        if (isset($this->data['strategy'])) {
+            $strategy = strtolower($this->data['strategy']);
+            if (!in_array($strategy, self::VALID_STRATEGIES)) {
+                throw new \InvalidArgumentException(
+                    "Invalid strategy. Must be one of: " . implode(', ', self::VALID_STRATEGIES)
+                );
+            }
+        }
     }
 
     public function weightKg(): float
@@ -51,5 +74,15 @@ final class CalculateShippingRequest
     public function destinationZip(): string
     {
         return (string) $this->data['destination_zip'];
+    }
+
+    public function carrier(): string
+    {
+        return strtolower($this->data['carrier'] ?? 'standard');
+    }
+
+    public function strategy(): string
+    {
+        return strtolower($this->data['strategy'] ?? 'standard');
     }
 }
