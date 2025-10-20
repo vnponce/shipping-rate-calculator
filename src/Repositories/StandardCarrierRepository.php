@@ -6,7 +6,7 @@ namespace App\Repositories;
 
 use App\Enums\Carrier;
 
-final class InMemoryRateRepository implements RateRepositoryInterface
+final class StandardCarrierRepository implements RateRepositoryInterface
 {
     private const BASE_RATE_PER_KG_USD = 2.00;
     private const RATE_PER_KM_USD = 0.50;

@@ -6,7 +6,7 @@ namespace Tests\Integration;
 
 use PHPUnit\Framework\TestCase;
 use App\Services\ShippingRateService;
-use App\Repositories\InMemoryRateRepository;
+use App\Repositories\StandardCarrierRepository;
 use App\Http\Requests\CalculateShippingRequest;
 use App\Services\Strategies\StandardRateStrategy;
 use App\Services\Strategies\ExpressRateStrategy;
@@ -14,12 +14,12 @@ use App\Services\Strategies\EconomyRateStrategy;
 
 final class RateStrategyTest extends TestCase
 {
-    private InMemoryRateRepository $repository;
+    private StandardCarrierRepository $repository;
     private array $sampleInput;
 
     protected function setUp(): void
     {
-        $this->repository = new InMemoryRateRepository();
+        $this->repository = new StandardCarrierRepository();
 
         $this->sampleInput = [
             'weight_kg' => 10.0,

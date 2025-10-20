@@ -9,7 +9,7 @@ use App\Enums\ShippingType;
 use App\Services\ShippingRateService;
 use App\Services\ZonePricingService;
 use App\Repositories\RateRepositoryInterface;
-use App\Repositories\InMemoryRateRepository;
+use App\Repositories\StandardCarrierRepository;
 use App\Repositories\FedExRateRepository;
 use App\Repositories\UPSRateRepository;
 use App\Http\Requests\CalculateShippingRequest;
@@ -29,7 +29,7 @@ final class ShippingRateController
         $this->carriers = [
             Carrier::FEDEX->value => new FedExRateRepository(),
             Carrier::UPS->value => new UPSRateRepository(),
-            Carrier::STANDARD->value => new InMemoryRateRepository(),
+            Carrier::STANDARD->value => new StandardCarrierRepository(),
         ];
     }
 
