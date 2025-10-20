@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace App\Http\Requests;
 
 use App\Enums\Carrier;
+use App\Enums\Strategy;
 use App\Exceptions\InvalidWeightException;
 use App\Exceptions\InvalidDistanceException;
 use App\Exceptions\InvalidZipCodeException;
@@ -14,7 +15,6 @@ use App\Exceptions\UnsupportedStrategyException;
 final class CalculateShippingRequest
 {
     private const MAX_WEIGHT_KG = 1000;
-    private const VALID_STRATEGIES = ['standard', 'express', 'economy'];
 
     private array $data;
 
@@ -75,11 +75,11 @@ final class CalculateShippingRequest
             }
         }
 
-        // Validate strategy if provided
+        // Validate strategy if provided - using ENUM
         if (isset($this->data['strategy'])) {
-            $strategy = strtolower($this->data['strategy']);
-            if (!in_array($strategy, self::VALID_STRATEGIES)) {
-                throw UnsupportedStrategyException::notFound($strategy, self::VALID_STRATEGIES);
+            $strategy = $this->data['strategy'];
+            if (!Strategy::isValid($strategy)) {
+                throw UnsupportedStrategyException::notFound($strategy, Strategy::values());
             }
         }
     }
@@ -116,6 +116,6 @@ final class CalculateShippingRequest
 
     public function strategy(): string
     {
-        return strtolower($this->data['strategy'] ?? 'standard');
+        return strtolower($this->data['strategy'] ?? Strategy::STANDARD->value);
     }
 }

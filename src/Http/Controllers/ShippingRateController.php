@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace App\Http\Controllers;
 
 use App\Enums\Carrier;
+use App\Enums\Strategy;
 use App\Services\ShippingRateService;
 use App\Services\ZonePricingService;
 use App\Repositories\RateRepositoryInterface;
@@ -57,10 +58,12 @@ final class ShippingRateController
 
     private function getStrategy(string $name): RateStrategyInterface
     {
-        return match($name) {
-            'express' => new ExpressRateStrategy(),
-            'economy' => new EconomyRateStrategy(),
-            'standard' => new StandardRateStrategy(),
+        $strategy = Strategy::fromValue($name);
+        
+        return match($strategy) {
+            Strategy::EXPRESS => new ExpressRateStrategy(),
+            Strategy::ECONOMY => new EconomyRateStrategy(),
+            Strategy::STANDARD => new StandardRateStrategy(),
         };
     }
 }

@@ -4,18 +4,18 @@ declare(strict_types=1);
 
 namespace App\Services\Strategies;
 
+use App\Enums\Strategy;
+
 final class EconomyRateStrategy implements RateStrategyInterface
 {
-    private const MULTIPLIER = 0.7;
-
     public function apply(int $baseRateCents): int
     {
-        // Economy shipping: 70% of standard rate
-        return (int) round($baseRateCents * self::MULTIPLIER);
+        // Economy shipping: slower but cheaper
+        return (int) round($baseRateCents * Strategy::ECONOMY->multiplier());
     }
 
     public function name(): string
     {
-        return 'economy';
+        return Strategy::ECONOMY->value;
     }
 }

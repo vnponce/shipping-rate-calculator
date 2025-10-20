@@ -4,18 +4,18 @@ declare(strict_types=1);
 
 namespace App\Services\Strategies;
 
+use App\Enums\Strategy;
+
 final class ExpressRateStrategy implements RateStrategyInterface
 {
-    private const MULTIPLIER = 2.0;
-
     public function apply(int $baseRateCents): int
     {
-        // Express shipping: 2x the standard rate
-        return (int) round($baseRateCents * self::MULTIPLIER);
+        // Express shipping: faster delivery
+        return (int) round($baseRateCents * Strategy::EXPRESS->multiplier());
     }
 
     public function name(): string
     {
-        return 'express';
+        return Strategy::EXPRESS->value;
     }
 }
